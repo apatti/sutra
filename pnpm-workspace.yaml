@@ -1,0 +1,4 @@
+packages:
+  - harness
+allowBuilds:
+  protobufjs: false
