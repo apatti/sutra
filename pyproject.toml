@@ -1,6 +1,3 @@
 [tool.uv.workspace]
-members = [
-    "nexus-gateway",
-    "nexus-gateway/litellm",
-    "nexus-gateway/litegateway",
-]
+members = ["nexus-gateway"]
+exclude = ["nexus-gateway/litegateway"]

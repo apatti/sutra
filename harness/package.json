@@ -1,5 +1,5 @@
 {
-  "name": "@agneya/harness",
+  "name": "@sutra/harness",
   "private": true,
   "type": "module",
   "types": "./src/index.ts",

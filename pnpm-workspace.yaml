@@ -1,6 +1,4 @@
 packages:
-  - cockpit
   - harness
-  - throne-orchestrator
 allowBuilds:
   protobufjs: false

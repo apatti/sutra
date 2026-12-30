@@ -1,6 +1,6 @@
 # Agneya Harness
 
-`@agneya/harness` is one private TypeScript workspace package. Pi Durable and Codex are internal modules, not separate npm packages.
+`@sutra/harness` is one private TypeScript workspace package. Pi Durable and Codex are internal modules, not separate npm packages.
 
 - `src/pi-durable/` — Pi Durable adapter with SQLite-backed runs.
 - `src/codex/` — Codex App Server adapter over stdio.
@@ -14,7 +14,7 @@ Pi Durable stores each run in `./sessions/session_<runId>.sqlite`, relative to t
 - `waitForCompletion()` waits for a final outcome, including failure or cancellation. If needed, it reopens the saved run and continues it without submitting the task again.
 - `stop()` requests cancellation; it leaves a run that has already finished unchanged.
 
-From the repository root, run `pnpm --filter @agneya/harness typecheck`.
+From the repository root, run `pnpm --filter @sutra/harness typecheck`.
 
 ## Codex App Server
 
@@ -45,7 +45,7 @@ Both adapters validate `request.executionPolicy` before starting work.
 From the repo root, run the offline lifecycle and policy tests. They use a fake App Server and do not need credentials or a model:
 
 ```sh
-pnpm --filter @agneya/harness test:harness:codex
+pnpm --filter @sutra/harness test:harness:codex
 ```
 
 The suite checks behavior shared with Pi Durable. It also records the current differences: Codex rejects a second `start()` even with the same ID, and does not recover an unloaded run from storage.
@@ -53,8 +53,8 @@ The suite checks behavior shared with Pi Durable. It also records the current di
 The live tests are separate and opt-in. Start LiteGateway before running either test:
 
 ```sh
-pnpm --filter @agneya/harness test:harness:codex:local
-pnpm --filter @agneya/harness test:harness:codex:hosted
+pnpm --filter @sutra/harness test:harness:codex:local
+pnpm --filter @sutra/harness test:harness:codex:hosted
 ```
 
 The local tests require MTPLX Quality on port `8000`. They use the `inkling-2-mini-quality` route, which has no hosted fallback in the checked-in config. One checks file creation in a temporary workspace. The other asks Codex to implement a calculator and independently reruns the generated tests in a separate Node process with no inherited credentials and limited permissions. The hosted test sends one prompt to `gpt-6.2-sol` and may incur a charge. It checks the gateway route, not which upstream deployment served it.
@@ -64,7 +64,7 @@ The local tests require MTPLX Quality on port `8000`. They use the `inkling-2-mi
 Start [LiteGateway](../nexus-gateway/litegateway/README.md#quickstart). Then run this from the repository root with Node.js 22.18 or newer:
 
 ```sh
-pnpm --filter @agneya/harness test:gateway
+pnpm --filter @sutra/harness test:gateway
 ```
 
 This runs the catalog and API-mapping checks without starting Pi Durable or sending a model prompt. The script loads LiteGateway’s `.env` if it exists. Set `LITELLM_MASTER_KEY` in your environment if you do not use that file. The script excludes inference tests, which send live requests and may incur charges.
